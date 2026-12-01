@@ -990,7 +990,7 @@ class PointSemSeg(nn.Module):
         self.dim_output = dim_output
         
         # define the extractor
-        self.extractor = PointTransformerV3() # this outputs a 64-dim feature per point
+        self.extractor = PointTransformerV3(enable_flash=False) # this outputs a 64-dim feature per point
 
         # define logit scale
         self.ln_logit_scale = nn.Parameter(torch.ones([]) * init_logit_scale)
@@ -1030,7 +1030,7 @@ class Find3D(nn.Module, PyTorchModelHubMixin):
         self.dim_output = dim_output
         
         # define the extractor
-        self.extractor = PointTransformerV3() # this outputs a 64-dim feature per point
+        self.extractor = PointTransformerV3(enable_flash=False) # this outputs a 64-dim feature per point
 
         # define logit scale
         self.ln_logit_scale = nn.Parameter(torch.ones([]) * init_logit_scale)

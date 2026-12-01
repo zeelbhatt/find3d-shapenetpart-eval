@@ -1,0 +1,194 @@
+{
+  "setting": {
+    "rotated": true,
+    "query": "part of a object"
+  },
+  "per_category": {
+    "airplane": {
+      "n_shapes": 341,
+      "miou_find3d": 0.2227064051797209,
+      "miou_pointnet": 0.22338712705102004,
+      "point_acc": 0.4231995165872434,
+      "part_iou": {
+        "body": 0.49131652102866596,
+        "wing": 0.16087549580917854,
+        "tail": 0.14405540833157446,
+        "engine or frame": 0.12617210784538493
+      }
+    },
+    "bag": {
+      "n_shapes": 14,
+      "miou_find3d": 0.28481912131411574,
+      "miou_pointnet": 0.28481912131411574,
+      "point_acc": 0.45926339285714285,
+      "part_iou": {
+        "handle": 0.1625796694393432,
+        "body": 0.39583820434884265
+      }
+    },
+    "cap": {
+      "n_shapes": 11,
+      "miou_find3d": 0.24297230465687447,
+      "miou_pointnet": 0.24297230465687447,
+      "point_acc": 0.40345348011363635,
+      "part_iou": {
+        "panels or crown": 0.28198963509109365,
+        "visor or peak": 0.22092753623188405
+      }
+    },
+    "car": {
+      "n_shapes": 158,
+      "miou_find3d": 0.17973683603131468,
+      "miou_pointnet": 0.18324112646891116,
+      "point_acc": 0.3925812153876582,
+      "part_iou": {
+        "roof": 0.08969957605893636,
+        "hood": 0.06813649457123865,
+        "wheel or tire": 0.286025330029227,
+        "body": 0.2948414975184461
+      }
+    },
+    "chair": {
+      "n_shapes": 704,
+      "miou_find3d": 0.311959155557147,
+      "miou_pointnet": 0.3169900616205485,
+      "point_acc": 0.540311639959162,
+      "part_iou": {
+        "back": 0.39625863401381445,
+        "seat pad": 0.2699284363471808,
+        "leg": 0.5592443646838761,
+        "armrest": 0.04931612271312135
+      }
+    },
+    "earphone": {
+      "n_shapes": 14,
+      "miou_find3d": 0.45278047491794376,
+      "miou_pointnet": 0.45278047491794376,
+      "point_acc": 0.7468959263392857,
+      "part_iou": {
+        "earcup": 0.7657514383273305,
+        "headband": 0.529253136358307,
+        "data wire": 0.08802524497591763
+      }
+    },
+    "guitar": {
+      "n_shapes": 159,
+      "miou_find3d": 0.3670897053611659,
+      "miou_pointnet": 0.3670897053611659,
+      "point_acc": 0.5573438728380503,
+      "part_iou": {
+        "head or tuners": 0.208162731130929,
+        "neck": 0.4815665531483226,
+        "body": 0.4126499726412534
+      }
+    },
+    "knife": {
+      "n_shapes": 80,
+      "miou_find3d": 0.38757984192676753,
+      "miou_pointnet": 0.38757984192676753,
+      "point_acc": 0.57122802734375,
+      "part_iou": {
+        "blade": 0.4742868261142874,
+        "handle": 0.3007306245147419
+      }
+    },
+    "lamp": {
+      "n_shapes": 286,
+      "miou_find3d": 0.2608949501331463,
+      "miou_pointnet": 0.28510909421676534,
+      "point_acc": 0.4880439384833916,
+      "part_iou": {
+        "base": 0.2098482908718474,
+        "lampshade": 0.4028099603842496,
+        "fixing bracket": 0.014237205918020858,
+        "stem": 0.45975327772599056
+      }
+    },
+    "laptop": {
+      "n_shapes": 83,
+      "miou_find3d": 0.32769440368321123,
+      "miou_pointnet": 0.32769440368321123,
+      "point_acc": 0.5143307605421686,
+      "part_iou": {
+        "keyboard": 0.353176686280194,
+        "screen or monitor": 0.33906026083406055
+      }
+    },
+    "motorbike": {
+      "n_shapes": 51,
+      "miou_find3d": 0.09526544500178125,
+      "miou_pointnet": 0.09807854168882738,
+      "point_acc": 0.2631261488970588,
+      "part_iou": {
+        "gas tank": 0.010986203372508942,
+        "seat": 0.03315836640635002,
+        "wheel": 0.2519280205655527,
+        "handles or handlebars": 0.06806634787806336,
+        "light": 0.04498784112402054,
+        "engine or frame": 0.15033231947730089
+      }
+    },
+    "mug": {
+      "n_shapes": 38,
+      "miou_find3d": 0.27204765157715793,
+      "miou_pointnet": 0.27204765157715793,
+      "point_acc": 0.4753674958881579,
+      "part_iou": {
+        "handle": 0.08926858646918427,
+        "cup": 0.446926390506895
+      }
+    },
+    "pistol": {
+      "n_shapes": 44,
+      "miou_find3d": 0.1910399057699931,
+      "miou_pointnet": 0.1910399057699931,
+      "point_acc": 0.4014670632102273,
+      "part_iou": {
+        "barrel": 0.37413388937096087,
+        "handle": 0.1136959370904325,
+        "trigger and guard": 0.1008462623413258
+      }
+    },
+    "rocket": {
+      "n_shapes": 12,
+      "miou_find3d": 0.3112304639689734,
+      "miou_pointnet": 0.3112304639689734,
+      "point_acc": 0.6598714192708334,
+      "part_iou": {
+        "body": 0.6734196986402058,
+        "fin": 0.09486023444544635,
+        "nose cone": 0.18356456776947705
+      }
+    },
+    "skateboard": {
+      "n_shapes": 31,
+      "miou_find3d": 0.5382814614049614,
+      "miou_pointnet": 0.5573028079242134,
+      "point_acc": 0.8618321572580645,
+      "part_iou": {
+        "wheel": 0.47138162399014105,
+        "deck": 0.8815614372319976,
+        "belt for foot": 0.038028169014084505
+      }
+    },
+    "table": {
+      "n_shapes": 848,
+      "miou_find3d": 0.4342111499394769,
+      "miou_pointnet": 0.47724835387792364,
+      "point_acc": 0.7151178323997641,
+      "part_iou": {
+        "desktop": 0.6645500022338833,
+        "leg or support": 0.42503058623489925,
+        "drawer": 0.2175815497249214
+      }
+    }
+  },
+  "summary": {
+    "class_miou_find3d": 0.3050193297764845,
+    "class_miou_pointnet": 0.31116318662652576,
+    "instance_miou_find3d": 0.32720338606438837,
+    "instance_miou_pointnet": 0.34407237901384624,
+    "point_acc": 0.5618759718054106,
+    "seconds": 193.57592368125916
+  }
+}

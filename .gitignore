@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# Large / third-party datasets (download separately)
+data/shapenetpart/
+*.h5
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
