@@ -1,53 +1,52 @@
-# Find3D: Text-Prompted Part Segmentation & ShapeNetPart Evaluation
+# Prompt-Based 3D Part Segmentation on ShapeNetPart with Find3D
 
-This repo builds on [Find3D](https://github.com/ziqi-ma/Find3D) (*Find Any Part in 3D*, ICCV 2025) and adds:
+This is a **third-party** project that uses the pretrained **[Find3D](https://github.com/ziqi-ma/Find3D)** model (*Find Any Part in 3D*, Ma et al., ICCV 2025) **as-is** for text-prompted part segmentation of 3D point clouds, and evaluates it on the **ShapeNetPart** dataset.
 
-- **`segment_part.py`** – segment any text-described part (e.g. `"wheel of a car"`) in your own point cloud or mesh, and save the result as `.ply` files and an interactive 3D view.
-- **`eval_shapenetpart_metrics.py`** – evaluate Find3D on the ShapeNetPart test set with standard metrics (class mIoU, instance mIoU, point accuracy, per-part IoU).
-- **`make_pointcloud_index.py`** – export sample ShapeNetPart shapes as `.ply` files and build a PDF index (`pointcloud_index.pdf`) of ready-to-use inputs.
-- Flash attention is **disabled** in the backbone (`PointTransformerV3(enable_flash=False)`), so you don't need to build FlashAttention.
+We did not train or change the model. We use the official checkpoint from HuggingFace and add:
+
+| File | Purpose |
+|---|---|
+| [`segment_part.py`](segment_part.py) | Segment any text-described part (e.g. `"neck of a guitar"`) in a point cloud or mesh |
+| [`model/evaluation/benchmark/eval_shapenetpart_metrics.py`](model/evaluation/benchmark/eval_shapenetpart_metrics.py) | Evaluate Find3D on the ShapeNetPart test set (class/instance mIoU, per-part IoU, point accuracy) |
+| [`make_pointcloud_index.py`](make_pointcloud_index.py) | Export sample ShapeNetPart shapes as `.ply` files and render a PDF index of them |
+| [`pointcloud_index.pdf`](pointcloud_index.pdf) | Picture index of every ready-to-use point cloud, with its path and a suggested prompt |
+| [`RESULTS.md`](RESULTS.md) · [`docs/results_summary.pdf`](docs/results_summary.pdf) | Our evaluation results and findings |
+
+The only change to the original Find3D code is `PointTransformerV3(enable_flash=False)` in `model/backbone/pt3/model.py`, so FlashAttention doesn't have to be built.
+
+**Why Find3D?** Among the available open-world 3D part segmentation models, Find3D was the one with **off-the-shelf weights**, **training on objects**, and **text prompts as input**.
 
 ---
 
 ## 1. Installation
 
-Follow the **Environment Setup** section of the original Find3D repo:
+Follow the **Environment Setup** section of the original repo:
 👉 https://github.com/ziqi-ma/Find3D#environment-setup
 
-In short (Python 3.8, CUDA GPU required):
+(Python 3.8 and a CUDA GPU are required.) You can **skip the FlashAttention build**, because flash attention is disabled here.
 
 ```bash
 git clone https://github.com/<your-username>/<this-repo>.git Find3D
-cd Find3D/model
-conda create -n find3d python=3.8 && conda activate find3d   # or: python3.8 -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
-
-# Pointcept pointops
-git clone https://github.com/Pointcept/Pointcept.git
-cd Pointcept/libs/pointops && python setup.py install && cd ../../..
-cd ..
+cd Find3D
+python3.8 -m venv .venv && source .venv/bin/activate     # or a conda env, as in the original repo
+pip install -r model/requirements.txt
+# + build Pointcept pointops, as described in the original Environment Setup
 ```
 
-> **Skip the FlashAttention build** from the original instructions. This repo runs without it.
+The Find3D checkpoint (`ziqima/find3d-checkpt0`) downloads automatically from HuggingFace on the first run.
 
-The pretrained checkpoint (`ziqima/find3d-checkpt0`) downloads automatically from HuggingFace the first time you run a script.
+## 2. Download the ShapeNetPart data
 
-## 2. Download the data
+Only needed for the evaluation (step 4) and the point-cloud index. **The examples in step 3 work without it.**
 
-Only needed for the evaluation and for `make_pointcloud_index.py`. **`segment_part.py` works on any point cloud without it.**
-
-Download the ShapeNetPart HDF5 data (link from the [original benchmark README](model/evaluation/benchmark/README.md)):
+Download link (from the original Find3D [benchmark README](model/evaluation/benchmark/README.md)):
 https://shapenet.cs.stanford.edu/media/shapenet_part_seg_hdf5_data.zip
 
-Unzip it so the test files end up here:
+Unzip it so the test files are at:
 
 ```
-Find3D/
-└── data/
-    └── shapenetpart/
-        └── hdf5_data/
-            ├── ply_data_test0.h5
-            └── ply_data_test1.h5
+Find3D/data/shapenetpart/hdf5_data/ply_data_test0.h5
+Find3D/data/shapenetpart/hdf5_data/ply_data_test1.h5
 ```
 
 ```bash
@@ -56,76 +55,85 @@ unzip shapenet_part_seg_hdf5_data.zip -d data/shapenetpart
 # if the zip produces a differently named folder, rename it to data/shapenetpart/hdf5_data
 ```
 
-Only the `*test*.h5` files are used. The `data/shapenetpart/` folder is git-ignored.
+## 3. Run the examples: pick a point cloud and segment a part
 
-## 3. What to run
+**Step 1. Pick a point cloud.** Open [`pointcloud_index.pdf`](pointcloud_index.pdf). It shows a picture of each available point cloud, its path, and a suggested prompt. The ShapeNetPart samples (3 per category) are in `data/pointclouds/shapenetpart/`, and the Mickey Mouse demo is in `model/evaluation/demo/mickey.pcd`.
 
-Run everything from the **repo root**, unless a step says otherwise.
-
-### a) Segment a part in a point cloud
+**Step 2. Run `segment_part.py`** with that path and a prompt of the form `"<part> of a <object>"`:
 
 ```bash
-python segment_part.py model/evaluation/demo/mickey.pcd "shoe of a mickey mouse" --show
-python segment_part.py data/pointclouds/shapenetpart/car_1.ply "wheel of a car"
-python segment_part.py chair.obj "leg of a chair" "seat of a chair" --negatives "back of a chair"
+cd Find3D && source .venv/bin/activate
+
+python segment_part.py model/evaluation/demo/mickey.pcd "shoe of a mickey mouse"
+python segment_part.py data/pointclouds/shapenetpart/guitar_1.ply "neck of a guitar"
+```
+
+Optional flags:
+
+```bash
+# add negative prompts (competing parts) for a tighter mask
+python segment_part.py data/pointclouds/shapenetpart/guitar_1.ply "neck of a guitar" --negatives "body of a guitar" "head of a guitar"
+
+# several parts at once, and open the interactive 3D view in the browser
+python segment_part.py data/pointclouds/shapenetpart/chair_1.ply "leg of a chair" "seat of a chair" --show
 ```
 
 | Option | Meaning |
 |---|---|
-| `prompts...` | one or more parts to segment (`"X of a Y"` works best) |
-| `--negatives` | extra competing queries that make the mask tighter |
-| `--no_auto_negative` | don't automatically add `"other part of a Y"` |
+| `--negatives` | extra competing queries; they tighten the mask |
+| `--no_auto_negative` | don't automatically add `"other part of a <object>"` |
 | `--threshold` | minimum score for a point to be labeled (default `0`) |
 | `--show` | open the interactive 3D view in the browser |
 | `--out_dir` | output folder (default `segmentation_output/<input name>/`) |
 
-**Inputs:** `.pcd .ply .pts .xyz .xyzn .xyzrgb .txt .csv .npy` and meshes `.obj .glb .gltf .off .stl`. For meshes, 50k points are sampled from the surface.
+**Inputs:** `.pcd .ply .pts .xyz .txt .csv .npy`, or meshes (`.obj .glb .gltf .off .stl`), from which 50k surface points are sampled.
 
-**Outputs** (example results in [`segmentation_output/`](segmentation_output/)):
-- `segmented.ply` – the full cloud, with each part colored and everything else grey
-- `part_<i>_<prompt>.ply` – only the points of part *i*
-- `labels.npy`, `scores.npy` – per-point label and per-prompt scores
-- `view.html` – interactive 3D view
+**Outputs** go to `segmentation_output/<input name>/`. See [`segmentation_output/mickey/`](segmentation_output/mickey/) for an example.
 
-To see ready-made inputs with suggested prompts, open [`pointcloud_index.pdf`](pointcloud_index.pdf).
+| File | Contents |
+|---|---|
+| `segmented.ply` | the full cloud, with the segmented part in color and everything else grey |
+| `part_<i>_<prompt>.ply` | only the points of the segmented part |
+| `labels.npy` / `scores.npy` | per-point label / per-prompt similarity scores |
+| `view.html` | interactive 3D view (open it in any browser) |
 
-### b) Build the point-cloud index (optional)
+## 4. Reproduce the ShapeNetPart evaluation
 
-Requires the ShapeNetPart data from step 2.
-
-```bash
-python make_pointcloud_index.py --per_category 3
-```
-
-Writes `data/pointclouds/shapenetpart/<category>_<n>.ply` and `pointcloud_index.pdf`.
-
-### c) Evaluate on ShapeNetPart
-
-Requires the ShapeNetPart data from step 2. Run this from the `model/` folder:
+Requires the data from step 2. Run this from the `model/` folder:
 
 ```bash
 cd model
 export PYTHONPATH=$(cd .. && pwd)
+
+# rotated (default, as in the Find3D paper)
 python evaluation/benchmark/eval_shapenetpart_metrics.py --data_root ../data/shapenetpart --out ../results/shapenetpart_rotated.json
+# canonical orientation
 python evaluation/benchmark/eval_shapenetpart_metrics.py --data_root ../data/shapenetpart --canonical --out ../results/shapenetpart_canonical.json
 ```
 
-Flags: `--canonical` (no random rotation; by default the shapes are rotated, as in the paper) and `--part_query` (query `"part"` instead of `"part of a object"`).
+Each run takes about 3 minutes on one GPU. Optional: `--part_query` queries `"<part>"` instead of `"<part> of a <object>"`.
 
-## 4. Our results (ShapeNetPart test set, 2874 shapes, query = `"part of a object"`)
+(Optional) Rebuild the point-cloud index: `python make_pointcloud_index.py --per_category 3`
 
-| Setting | Class mIoU | Instance mIoU | Point acc. |
+## 5. Results summary
+
+On the ShapeNetPart test set (2,874 shapes, 16 categories), which **Find3D never saw during training**:
+
+| Setting | Class mIoU | Instance mIoU | Point accuracy |
 |---|---|---|---|
-| Rotated | 30.5 | 32.7 | 56.2 |
+| Rotated | **30.5** | **32.7** | 56.2 |
 | Canonical | 28.9 | 30.6 | 53.8 |
 
-These mIoU values use the Find3D convention, which skips parts that appear in neither the ground truth nor the prediction. The PointNet convention gives slightly higher numbers (rotated 31.1 / 34.4). Per-category and per-part IoUs are in [`results/`](results/).
+- Prompts of the form **"[part] of a [object]"** work better than **"[part]"** alone.
+- Adding **negative prompts** (the object's other parts) gives tighter, more accurate masks.
+
+For per-category and per-part results, see **[RESULTS.md](RESULTS.md)** and [`docs/results_summary.pdf`](docs/results_summary.pdf). The raw numbers are in [`results/`](results/).
 
 ---
 
 ## Credits
 
-Built on **Find3D** by Ziqi Ma, Yisong Yue and Georgia Gkioxari. Original code: https://github.com/ziqi-ma/Find3D (MIT License, see [LICENSE](LICENSE)). The original documentation for the data engine, benchmarks and training is in that repo.
+All model code and weights are from **Find3D** by Ziqi Ma, Yisong Yue and Georgia Gkioxari: https://github.com/ziqi-ma/Find3D (MIT License, see [LICENSE](LICENSE)). The original documentation for the data engine, the other benchmarks and training is in that repo. If you use this work, please cite their paper:
 
 ```bibtex
 @misc{ma20243d,
