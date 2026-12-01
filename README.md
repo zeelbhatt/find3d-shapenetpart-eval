@@ -26,7 +26,7 @@ Follow the **Environment Setup** section of the original repo:
 (Python 3.8 and a CUDA GPU are required.) You can **skip the FlashAttention build**, because flash attention is disabled here.
 
 ```bash
-git clone https://github.com/<your-username>/<this-repo>.git Find3D
+git clone https://github.com/zeelbhatt/find3d-shapenetpart-eval.git Find3D
 cd Find3D
 python3.8 -m venv .venv && source .venv/bin/activate     # or a conda env, as in the original repo
 pip install -r model/requirements.txt
